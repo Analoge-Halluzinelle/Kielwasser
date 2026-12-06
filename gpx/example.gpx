@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.1" xmlns="http://www.topografix.com/GPX/1/1" creator="@panaaj" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd http://www.topografix.com/GPX/Private/TopoGrafix/0/1 http://www.topografix.com/GPX/Private/TopoGrafix/0/1/topografix.xsd" xmlns:topografix="http://www.topografix.com/GPX/Private/TopoGrafix/0/1">
+	<metadata>
+		<name>Signal K Resource Export</name>
+		<desc>Freeboard export of Signal K resources</desc>
+		<time>2026-12-06T17:17:06.548Z</time>
+		<bounds minlat="52.22845526840666" minlon="11.665288417890608" maxlat="52.4405052396107" maxlon="12.665471723293267"></bounds>
+	</metadata>
+	<rte>
+		<name>example.gpx</name>
+		<extensions>
+			<signalk>
+				<uuid>d89e9969-5108-4bfa-bc0b-ae24985b4bcc</uuid>
+				<distance>75235</distance>
+			</signalk>
+		</extensions>
+		<rtept lat="52.228455" lon="11.665288">
+		</rtept>
+		<rtept lat="52.410857" lon="12.163558">
+		</rtept>
+		<rtept lat="52.388008" lon="12.504420">
+		</rtept>
+		<rtept lat="52.399470" lon="12.530182">
+		</rtept>
+		<rtept lat="52.423141" lon="12.606934">
+		</rtept>
+		<rtept lat="52.440505" lon="12.665472">
+		</rtept>
+	</rte>
+</gpx>
