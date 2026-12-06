@@ -8,9 +8,7 @@
 
 Standard-Router (und manchmal auch unmodifizierte OSM-Wasserprofile) haben auf dem Wasser ein paar bekannte Eigenheiten:
 
-* **Ufer-Kleben:** Große Seen und Flussaufweitungen sind in OSM oft als Fläche (`natural=water`), aber nur mit einer dünnen Linie am Rand als routbarer Weg (`waterway=*`) hinterlegt.
 * **Sackgassen & Geisterinseln:** Verwinkelte Kanal- und Seensysteme (wie rund um Havel, Potsdam oder niederländische Binnenreviere) führen bei kleinen Tagging-Fehlern schnell zu `target island detected` oder abgebrochenen Teilrouten.
-* **Kein Bock auf Rhein & offene See:** Für ein kleines Boot zählt nicht die schnellste Frachtschiff-Route, sondern geschütztes Binnenwasser, Strömung mitnehmen und schöne Nebenstrecken.
 
 `Kielwasser` setzt genau hier an: Es zerlegt geplante GPX-Routen in Segmente, schickt sie durch BRouter (`waterway_nomod`-Profil) und fängt kaputte OSM-Stellen pragmatisch ab, damit am Ende trotzdem ein sauberer, durchgängiger Track für **OpenCPN** oder **Freeboard** herauskommt.
 
@@ -25,15 +23,12 @@ Standard-Router (und manchmal auch unmodifizierte OSM-Wasserprofile) haben auf d
 
 1. **Voraussetzungen prüfen:**
    * Python 3.x
-   * Lokale BRouter-Installation (inkl. passender `.rd5`-Kartendaten für dein Revier)
-   * Angepasstes Profil (`waterway_nomod.brf`) im BRouter-Profilordner
 
 2. **Route berechnen:**
 
    ```bash
    python3 routing.py gpx/wegpunkte.gpx --out gpx/fertige_route.gpx
    ```
-
 3. **In OpenCPN / Freeboard prüfen:**
    Fertige GPX-Datei laden, eventuelle Fallback-Brücken kurz auf der Seekarte gegenprüfen – Leinen los.
 
