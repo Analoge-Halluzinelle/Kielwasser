@@ -309,7 +309,8 @@ def main() -> None:
       default=None,
       help=(
           "Ausgabepfad für die Gesamtroutendatei (Standard:"
-          " <eingabedatei>_routed.gpx)"
+          " <eingabedatei>_routed.gpx bzw. _routed_part.gpx bei"
+          " Luftlinien-Brücken)"
       ),
   )
   parser.add_argument(
@@ -319,6 +320,15 @@ def main() -> None:
       help=(
           "Optionaler 1-basierter Segmentindex, um nur ein einzelnes"
           " Teilstück zu testen"
+      ),
+  )
+  parser.add_argument(
+      "-f",
+      "--force",
+      action="store_true",
+      help=(
+          "Überbrückt fehlgeschlagene Segmente als direkte Luftlinie und"
+          " setzt das Routing mit den restlichen Segmenten fort."
       ),
   )
   parser.add_argument(
@@ -351,6 +361,7 @@ def main() -> None:
     )
 
   stitched_coords: list[Coord] = []
+  bridged_segments: list[int] = []
   last_completed_wp = 0
   base_title = source_title or input_gpx.stem
 
@@ -384,6 +395,20 @@ def main() -> None:
           f"(Punkt {seg_idx + 1} -> Punkt {seg_idx + 2}): {exc}",
           file=sys.stderr,
       )
+      if args.debug:
+        raise
+
+      if args.force:
+        bridged_segments.append(seg_num)
+        append_segment_coords(stitched_coords, [p_start, p_end])
+        last_completed_wp = seg_idx + 1
+        print(
+            f"  -> Luftlinien-Brücke eingefügt für Segment {seg_num}/"
+            f"{total_segments}",
+            file=sys.stderr,
+        )
+        continue
+
       if len(stitched_coords) >= 2:
         part_path = input_gpx.with_name(f"{input_gpx.stem}_routed_part.gpx")
         write_route_gpx(
@@ -396,26 +421,40 @@ def main() -> None:
             f" {part_path} ({len(stitched_coords)} Punkte)",
             file=sys.stderr,
         )
-      if args.debug:
-        raise
       sys.exit(1)
 
     append_segment_coords(stitched_coords, seg_coords)
     last_completed_wp = seg_idx + 1
     print(f"  -> OK ({len(seg_coords)} Punkte)")
 
-  out_path = (
-      args.out.resolve()
-      if args.out is not None
-      else input_gpx.with_name(f"{input_gpx.stem}_routed.gpx")
-  )
-  suffix = f" (segment {args.segment})" if args.segment is not None else " (routed)"
+  if args.out is not None:
+    out_path = args.out.resolve()
+  elif bridged_segments:
+    out_path = input_gpx.with_name(f"{input_gpx.stem}_routed_part.gpx")
+  else:
+    out_path = input_gpx.with_name(f"{input_gpx.stem}_routed.gpx")
+
+  if args.segment is not None:
+    suffix = f" (segment {args.segment})"
+  elif bridged_segments:
+    bridged_str = ", ".join(str(n) for n in bridged_segments)
+    suffix = f" (routed, air-bridge segments: {bridged_str})"
+  else:
+    suffix = " (routed)"
+
   write_route_gpx(
       stitched_coords,
       out_path,
       route_name=f"{base_title}{suffix}",
   )
-  print(f"Fertig: {out_path} ({len(stitched_coords)} Routenpunkte)")
+  if bridged_segments:
+    bridged_str = ", ".join(str(n) for n in bridged_segments)
+    print(
+        f"Fertig mit Luftlinien-Brücken in Segment {bridged_str}: "
+        f"{out_path} ({len(stitched_coords)} Routenpunkte)"
+    )
+  else:
+    print(f"Fertig: {out_path} ({len(stitched_coords)} Routenpunkte)")
 
 
 if __name__ == "__main__":
