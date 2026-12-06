@@ -257,7 +257,7 @@ def write_route_gpx(
       "gpx",
       {
           "version": "1.1",
-          "creator": "Local-Router",
+          "creator": "Kielwasser",
           "xmlns": "http://www.topografix.com/GPX/1/1",
       },
   )
@@ -433,3 +433,6 @@ def main() -> None:
 
 if __name__ == "__main__":
   main()
+```[cite: 7]
+
+Beim nächsten Lauf mit `waterway_nomod.brf` steht im `<gpx ...>`-Header dann `creator="Kielwasser"`.
