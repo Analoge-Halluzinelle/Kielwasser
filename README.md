@@ -13,7 +13,7 @@ Standard-Router (und manchmal auch unmodifizierte OSM-Wasserprofile) haben auf d
 * **Sackgassen & Geisterinseln:** Verwinkelte Kanal- und Seensysteme (wie rund um Havel, Potsdam oder niederländische Binnenreviere) führen bei kleinen Tagging-Fehlern schnell zu `target island detected` oder abgebrochenen Teilrouten.
 * **Kein Bock auf Rhein & offene See:** Für ein kleines Boot zählt nicht die schnellste Frachtschiff-Route, sondern geschütztes Binnenwasser, Strömung mitnehmen und schöne Nebenstrecken.
 
-`Kielwasser` setzt genau hier an: Es zerlegt geplante GPX-Routen in Segmente, schickt sie durch BRouter (`waterway_nomod`-Profil) und fängt kaputte OSM-Stellen pragmatisch ab, damit am Ende trotzdem ein sauberer, durchgängiger Track für **OpenCPN** oder **Freeboard** herauskommt.
+`Kielwasser` setzt genau hier an: Es zerlegt geplante GPX-Routen in Segmente, schickt sie durch BRouter und fängt kaputte OSM-Stellen pragmatisch ab, damit am Ende trotzdem ein sauberer, durchgängiger Track für **OpenCPN** oder **Freeboard** herauskommt.
 
 ---
 
