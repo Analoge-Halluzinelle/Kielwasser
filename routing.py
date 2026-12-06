@@ -291,7 +291,8 @@ def main() -> None:
   parser = argparse.ArgumentParser(
       description=(
           "Berechnet aus einer GPX-Wegpunktliste segmentweise eine"
-          " zusammenhängende Routen-GPX."
+          " zusammenhängende Routen-GPX (fehlgeschlagene Segmente werden"
+          " automatisch als Luftlinien-Brücke eingefügt)."
       )
   )
   parser.add_argument(
@@ -320,15 +321,6 @@ def main() -> None:
       help=(
           "Optionaler 1-basierter Segmentindex, um nur ein einzelnes"
           " Teilstück zu testen"
-      ),
-  )
-  parser.add_argument(
-      "-f",
-      "--force",
-      action="store_true",
-      help=(
-          "Überbrückt fehlgeschlagene Segmente als direkte Luftlinie und"
-          " setzt das Routing mit den restlichen Segmenten fort."
       ),
   )
   parser.add_argument(
@@ -362,7 +354,6 @@ def main() -> None:
 
   stitched_coords: list[Coord] = []
   bridged_segments: list[int] = []
-  last_completed_wp = 0
   base_title = source_title or input_gpx.stem
 
   for seg_idx in range(total_segments):
@@ -398,33 +389,16 @@ def main() -> None:
       if args.debug:
         raise
 
-      if args.force:
-        bridged_segments.append(seg_num)
-        append_segment_coords(stitched_coords, [p_start, p_end])
-        last_completed_wp = seg_idx + 1
-        print(
-            f"  -> Luftlinien-Brücke eingefügt für Segment {seg_num}/"
-            f"{total_segments}",
-            file=sys.stderr,
-        )
-        continue
-
-      if len(stitched_coords) >= 2:
-        part_path = input_gpx.with_name(f"{input_gpx.stem}_routed_part.gpx")
-        write_route_gpx(
-            stitched_coords,
-            part_path,
-            route_name=f"{base_title} (part up to WP {last_completed_wp + 1})",
-        )
-        print(
-            f"Teilroute bis Zwischenziel {last_completed_wp + 1} gespeichert:"
-            f" {part_path} ({len(stitched_coords)} Punkte)",
-            file=sys.stderr,
-        )
-      sys.exit(1)
+      bridged_segments.append(seg_num)
+      append_segment_coords(stitched_coords, [p_start, p_end])
+      print(
+          f"  -> Luftlinien-Brücke eingefügt für Segment {seg_num}/"
+          f"{total_segments}",
+          file=sys.stderr,
+      )
+      continue
 
     append_segment_coords(stitched_coords, seg_coords)
-    last_completed_wp = seg_idx + 1
     print(f"  -> OK ({len(seg_coords)} Punkte)")
 
   if args.out is not None:
