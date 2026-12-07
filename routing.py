@@ -433,6 +433,3 @@ def main() -> None:
 
 if __name__ == "__main__":
   main()
-```[cite: 7]
-
-Beim nächsten Lauf mit `waterway_nomod.brf` steht im `<gpx ...>`-Header dann `creator="Kielwasser"`.
